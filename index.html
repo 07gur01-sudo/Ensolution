@@ -236,6 +236,14 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
 #c-mod{display:block;width:100%;height:200px}
 .say{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:var(--sunken);font-size:14px}
 @media (max-width:980px){.modgrid{grid-template-columns:1fr}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.mk div:nth-child(3){border-left:0}.mk div:nth-child(n+3){border-top:1px solid var(--line)}}
+#m3-stage{width:100%;height:400px;cursor:grab;touch-action:none;border-radius:8px;background:var(--sunken)}
+.m3bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.m3bar button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.m3bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.m3bar button.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.m3leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.m3leg .ramp{display:inline-block;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(37,125,224),rgb(244,150,60),rgb(200,50,35));vertical-align:middle;margin:0 6px}
+#m3-msg{font-size:13px;color:var(--warn);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -271,7 +279,7 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
     </div>
     <div class="doors">
       <a class="door" href="#machine"><div class="k">01</div><h3>기계 돌려 보기</h3><p>에어컨을 켜고 샴푸 손님을 받으면 펌프가 돌고 탱크가 데워지는 모습이 그대로 보입니다. 고장을 넣으면 제어기가 스스로 멈춥니다.</p><span class="go">열기 →</span></a>
-      <a class="door" href="#module"><div class="k">02</div><h3>모듈 속 열 이동</h3><p>핵심 부품을 길이로 잘라, 냉매의 열이 구리관 벽을 지나 물로 넘어가는 모습과 온도 변화를 봅니다.</p><span class="go">열기 →</span></a>
+      <a class="door" href="#module"><div class="k">02</div><h3>모듈 속 열 이동</h3><p>핵심 부품을 3D로 돌려 보며, 냉매의 열이 구리관으로 넘어가 물이 데워지는 모습을 봅니다.</p><span class="go">열기 →</span></a>
       <a class="door" href="#shampoo"><div class="k">03</div><h3>샴푸 한 번 계산기</h3><p>하루 손님 수를 넣으면 샴푸 한 번, 하루, 1년 전기요금과 아끼는 돈이 한눈에 나옵니다.</p><span class="go">열기 →</span></a>
       <a class="door" href="#detail"><div class="k">04</div><h3>하루 운전 상세</h3><p>업종과 설치 방식, 탱크 용량을 바꿔 가며 하루 온도 곡선과 회수기간을 계산합니다.</p><span class="go">열기 →</span></a>
     </div>
@@ -412,7 +420,7 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
         <h3>뜨거운 쪽 (냉매)</h3>
         <div class="ctl"><label for="x-th">토출가스 온도</label><output id="xo-th" for="x-th"></output><input type="range" id="x-th" min="60" max="110" step="1" value="85"></div>
         <h3 style="margin-top:8px">찬 쪽 (열매체)</h3>
-        <div class="ctl"><label for="x-tc">들어오는 온도</label><output id="xo-tc" for="x-tc"></output><input type="range" id="x-tc" min="15" max="55" step="1" value="40"></div>
+        <div class="ctl"><label for="x-tc">들어오는 온도</label><output id="xo-tc" for="x-tc"></output><input type="range" id="x-tc" min="15" max="55" step="1" value="20"></div>
         <div class="ctl"><label for="x-fl">흐르는 양</label><output id="xo-fl" for="x-fl"></output><input type="range" id="x-fl" min="0.05" max="2" step="0.05" value="0.1"></div>
         <h3 style="margin-top:8px">모듈 설계</h3>
         <div class="ctl"><label for="x-n">감은 횟수</label><output id="xo-n" for="x-n"></output><input type="range" id="x-n" min="10" max="80" step="1" value="35"></div>
@@ -429,6 +437,20 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
           <div><div class="k">열매체 온도</div><div class="v" id="xk-c">–</div></div>
           <div><div class="k">냉매 온도</div><div class="v" id="xk-h">–</div></div>
           <div><div class="k">바깥으로 샌 열</div><div class="v" id="xk-l">–</div></div>
+        </div>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="head"><h2>3D로 보는 열 획득 모듈</h2><span id="m3-clock" style="font-family:var(--mono);font-size:13px;color:var(--muted)"></span></div>
+          <div id="m3-stage" role="img" aria-label="열 획득 모듈 3D 모형. 냉매의 열이 구리관으로 넘어가며 코일 색이 파랑에서 주황으로 바뀐다"></div>
+          <p id="m3-msg"></p>
+          <div class="m3bar">
+            <button type="button" class="go" id="m3-play">데우기 시작</button>
+            <button type="button" id="m3-reset">차가운 상태로</button>
+            <button type="button" id="m3-cut" aria-pressed="true">반으로 잘라 보기</button>
+            <button type="button" id="m3-top" aria-pressed="false">위쪽 보온재</button>
+            <button type="button" id="m3-spin" aria-pressed="false">자동 회전</button>
+          </div>
+          <div class="m3leg"><span>색이 온도입니다: 차가움<i class="ramp"></i>뜨거움</span><span>주황 알갱이: 냉매에서 구리관으로 넘어가는 열</span><span>드래그로 돌리고 휠로 확대</span></div>
+          <p class="note">"데우기 시작"을 누르면 5L 탱크의 물이 모듈을 돌고 돌아 점점 데워지는 과정을 빠르게 보여 줍니다. 코일 색이 파랑에서 주황으로 바뀌고, 온도가 오를수록 넘어오는 열이 줄어듭니다.</p>
         </div>
         <div class="panel">
           <div class="head"><h2>모듈을 길이 방향으로 자른 모습</h2></div>
@@ -1068,7 +1090,7 @@ function draw(){
   if(ct===0)msg.push("관끼리 선으로만 닿아 열이 잘 넘어가지 못합니다. 써멀구리스로 틈을 메워 보세요.");
   if(R.cout>R.Th0-8)msg.push("열매체가 냉매 온도에 거의 다다랐습니다. 더 감아도 얻는 열이 크게 늘지 않습니다.");
   $("x-say").textContent=msg.join(" ");
-  chart();
+  chart();if(window.__m3)window.__m3(R);
 }
 function chart(){
   const cv=$("c-mod");if(!cv.clientWidth||!R)return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
@@ -1084,6 +1106,101 @@ function chart(){
 $("x-ct").addEventListener("click",()=>{ct=(ct+1)%3;draw();});$("x-ins").addEventListener("click",()=>{ins=!ins;draw();});$("x-dir").addEventListener("click",()=>{counter=!counter;draw();});
 window.addEventListener("resize",chart);window.addEventListener("hashchange",()=>setTimeout(draw,0));
 draw();window.__mod={solve,draw,set:(a,b,c)=>{ct=a;ins=b;counter=c;draw();}};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let ready=false,loading=false,R=null,G=null,st={cut:true,top:false,spin:false,play:false,min:0,last:0};
+function rgb(t,lo,hi){const x=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=[37,125,224],m=[244,150,60],b=[200,50,35];const p=x<.5?[a,m,x*2]:[m,b,(x-.5)*2];return [0,1,2].map(i=>(p[0][i]+(p[1][i]-p[0][i])*p[2])/255);}
+window.__m3=function(r){R=r;if(ready)paint();};
+function fail(t){$("m3-stage").style.height="0";$("m3-msg").textContent=t;}
+function ensure(){
+  if(ready||loading)return;loading=true;
+  if(window.THREE){init();return;}
+  const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  s.onload=init;s.onerror=()=>fail("3D 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요. 아래 단면 그림은 그대로 볼 수 있습니다.");document.head.appendChild(s);
+}
+function init(){
+  try{
+  const el=$("m3-stage"),W=el.clientWidth||800,H=400;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,W/H,1,4000);
+  const rn=new THREE.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rn.setSize(W,H);rn.localClippingEnabled=true;el.appendChild(rn.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff,.75));const d1=new THREE.DirectionalLight(0xffffff,.8);d1.position.set(200,300,300);scene.add(d1);const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-250,-80,200);scene.add(d2);
+  const plane=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+  G={el,scene,cam,rn,plane,grp:null,th:.42,ph:.3,zoom:1,N:0,H};
+  let drag=false,px=0,py=0;
+  el.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;el.style.cursor="grabbing";el.setPointerCapture(e.pointerId);if(st.spin){st.spin=false;btns();}});
+  el.addEventListener("pointermove",e=>{if(!drag)return;G.th-=(e.clientX-px)*.008;G.ph=Math.max(-1.2,Math.min(1.2,G.ph+(e.clientY-py)*.006));px=e.clientX;py=e.clientY;});
+  el.addEventListener("pointerup",()=>{drag=false;el.style.cursor="grab";});
+  el.addEventListener("wheel",e=>{e.preventDefault();G.zoom=Math.max(.5,Math.min(2,G.zoom+e.deltaY*.001));},{passive:false});
+  window.addEventListener("resize",()=>{const w=el.clientWidth;if(!w)return;cam.aspect=w/H;cam.updateProjectionMatrix();rn.setSize(w,H);});
+  ready=true;if(window.__mod)window.__mod.draw();requestAnimationFrame(loop);
+  }catch(e){fail("이 브라우저에서는 3D를 그리지 못했습니다. 아래 단면 그림은 그대로 볼 수 있습니다.");}
+}
+function build(N){
+  if(G.grp){G.scene.remove(G.grp);G.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+  const g=new THREE.Group(),Lc=N*7,LEN=Lc+110,Rh=7.94,rt=3.175,cl=[],un=[];
+  const M=(c,m,r,vc)=>{const x=new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:THREE.DoubleSide,vertexColors:!!vc});cl.push(x);return x;};
+  const tubeG=new THREE.CylinderGeometry(4.76,4.76,LEN,28,80,true);tubeG.setAttribute("color",new THREE.BufferAttribute(new Float32Array(tubeG.attributes.position.count*3),3));
+  const tube=new THREE.Mesh(tubeG,M(0xffffff,.35,.5,true));tube.rotation.z=Math.PI/2;g.add(tube);
+  const boreG=new THREE.CylinderGeometry(3.9,3.9,LEN,24,80,true);boreG.setAttribute("color",new THREE.BufferAttribute(new Float32Array(boreG.attributes.position.count*3),3));
+  const bore=new THREE.Mesh(boreG,M(0xffffff,.1,.8,true));bore.rotation.z=Math.PI/2;g.add(bore);
+  class Helix extends THREE.Curve{getPoint(t){const a=t*N*2*Math.PI+Math.PI;return new THREE.Vector3(-Lc/2+Lc*t,Rh*Math.cos(a),Rh*Math.sin(a));}}
+  const seg=N*18,coilG=new THREE.TubeGeometry(new Helix(),seg,rt,10,false);coilG.setAttribute("color",new THREE.BufferAttribute(new Float32Array(coilG.attributes.position.count*3),3));
+  g.add(new THREE.Mesh(coilG,M(0xffffff,.55,.4,true)));
+  const legs=[-1,1].map(s=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rt,56,14),M(0xffffff,.55,.4));m.position.set(s*Lc/2,-Rh-28,0);g.add(m);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(5.5,13,16),M(0xffffff,.2,.6));cap.position.set(s*Lc/2,-Rh-70,0);g.add(cap);return {m,cap};});
+  const steel=M(0x3a3f45,.8,.35);[-Lc/3,0,Lc/3].forEach(x=>{const c=new THREE.Mesh(new THREE.TorusGeometry(Rh+rt+1,1.5,10,40),steel);c.rotation.y=Math.PI/2;c.position.x=x;c.scale.z=3.2;g.add(c);});
+  const shell=up=>{const s=new THREE.Shape();if(up){s.absarc(0,0,25,0,Math.PI,false);s.absarc(0,0,13.2,Math.PI,0,true);}else{s.absarc(0,0,25,Math.PI,2*Math.PI,false);s.absarc(0,0,13.2,2*Math.PI,Math.PI,true);}
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:Lc+30,bevelEnabled:false,curveSegments:36}),M(0xa7adb3,.05,.92));m.rotation.y=Math.PI/2;m.position.x=-(Lc+30)/2;g.add(m);return m;};
+  const up=shell(true),dn=shell(false);
+  const sparkG=new THREE.SphereGeometry(1.25,8,8),sparkM=new THREE.MeshBasicMaterial({color:0xff8a3c}),sparks=[];
+  for(let i=0;i<70;i++){const m=new THREE.Mesh(sparkG,sparkM);m.userData={k:Math.floor(Math.random()*N),s:Math.random()<.5?-1:1,p:Math.random()};g.add(m);sparks.push(m);}
+  const gasG=new THREE.SphereGeometry(1.1,8,8),gasM=new THREE.MeshBasicMaterial({color:0xffffff}),gas=[];
+  for(let i=0;i<22;i++){const m=new THREE.Mesh(gasG,gasM);m.userData={p:i/22,y:(Math.random()-.5)*4};g.add(m);gas.push(m);}
+  G.scene.add(g);Object.assign(G,{grp:g,N,Lc,LEN,tubeG,boreG,coilG,seg,legs,up,dn,sparks,gas,cl});
+}
+function paint(){
+  if(!R)return;if(R.N!==G.N)build(R.N);
+  const N=R.N,Lc=G.Lc,LEN=G.LEN,counter=R.cout===R.Tc[0]&&R.cin===R.Tc[N];
+  [G.tubeG,G.boreG].forEach((ge,gi)=>{const p=ge.attributes.position,c=ge.attributes.color;
+    for(let i=0;i<p.count;i++){const x=-p.getY(i),f=(x+Lc/2)/Lc,k=Math.max(0,Math.min(N,f*N)),a=Math.floor(k),b=Math.min(N,a+1),t=R.Th[a]+(R.Th[b]-R.Th[a])*(k-a),q=rgb(t+(gi?6:0),20,110);c.setXYZ(i,q[0],q[1],q[2]);}c.needsUpdate=true;});
+  const cc=G.coilG.attributes.color,per=11;G.base=new Float32Array(cc.count*3);
+  for(let i=0;i<cc.count;i++){const k=Math.floor(i/per)/G.seg*N,a=Math.min(N,Math.floor(k)),b=Math.min(N,a+1),t=R.Tc[a]+(R.Tc[b]-R.Tc[a])*(k-a),q=rgb(t,18,62);G.base[i*3]=q[0];G.base[i*3+1]=q[1];G.base[i*3+2]=q[2];}
+  G.counter=counter;
+  const ends=[R.Tc[0],R.Tc[N]];G.legs.forEach((l,i)=>{const q=rgb(ends[i],18,62);l.m.material.color.setRGB(q[0],q[1],q[2]);const isIn=counter?i===1:i===0;l.cap.material.color.setHex(isIn?0x2f7fd6:0xe8622c);l.cap.rotation.z=isIn?0:Math.PI;});
+  G.qmax=Math.max.apply(null,R.q)||1;G.act=Math.max(6,Math.min(70,Math.round(R.Q/3)));
+}
+function btns(){[["m3-cut",st.cut],["m3-top",st.top],["m3-spin",st.spin]].forEach(a=>$(a[0]).setAttribute("aria-pressed",a[1]));$("m3-play").textContent=st.play?"멈춤":"데우기 시작";}
+function loop(ts){
+  requestAnimationFrame(loop);if(!G||!G.grp||!R||!$("view-module").classList.contains("on"))return;
+  const dt=Math.min(.1,(ts-(st.last||ts))/1000);st.last=ts;const t=ts/1000;
+  if(st.spin)G.th+=dt*.35;
+  const dist=(230+G.Lc*.95)*G.zoom;G.cam.position.set(dist*Math.sin(G.th)*Math.cos(G.ph),dist*Math.sin(G.ph)-12,dist*Math.cos(G.th)*Math.cos(G.ph));G.cam.lookAt(0,-16,0);
+  G.cl.forEach(m=>{m.clippingPlanes=st.cut?[G.plane]:[];});G.up.visible=st.top;
+  // 코일을 따라 흐르는 물결
+  const cc=G.coilG.attributes.color,per=11,dir=G.counter?1:-1;
+  for(let i=0;i<cc.count;i++){const u=Math.floor(i/per)/G.seg*G.N,w=1+.16*Math.sin(2*Math.PI*(u*.5+dir*t*.9));cc.setXYZ(i,Math.min(1,G.base[i*3]*w),Math.min(1,G.base[i*3+1]*w),Math.min(1,G.base[i*3+2]*w));}
+  cc.needsUpdate=true;
+  // 열 알갱이: 토출관 표면에서 코일로
+  G.sparks.forEach((m,i)=>{const u=m.userData;u.p+=dt*(.5+.5*R.q[Math.min(R.N-1,u.k)]/G.qmax);if(u.p>1){u.p=0;u.k=Math.floor(Math.random()*R.N);u.s=Math.random()<.5?-1:1;}
+    m.visible=st.cut&&i<G.act;m.position.set(-G.Lc/2+(u.k+.5)*7,u.s*(4.9+u.p*4.2),1.2);m.scale.setScalar(1-.5*u.p);});
+  G.gas.forEach(m=>{const u=m.userData;u.p=(u.p+dt*.22)%1;m.visible=st.cut;m.position.set(-G.LEN/2+u.p*G.LEN,u.y*.55,1);});
+  // 데우기: 5L 탱크가 모듈을 돌며 데워짐 (1초 = 20분)
+  if(st.play){const dmin=dt*20,net=R.Q-R.loss,sl=$("x-tc");let T=parseFloat(sl.dataset.t||sl.value);T+=net*60*dmin/(5*4186);st.min+=dmin;
+    if(T>=55||net<1.5){T=Math.min(T,55);st.play=false;btns();}sl.dataset.t=T;if(Math.abs(T-parseFloat(sl.value))>=.5||!st.play){sl.value=Math.round(T);window.__mod.draw();}
+    $("m3-clock").textContent="5L 탱크 "+T.toFixed(1)+"°C · 경과 "+Math.floor(st.min/60)+"시간 "+Math.floor(st.min%60)+"분";}
+  G.rn.render(G.scene,G.cam);
+}
+$("m3-cut").addEventListener("click",()=>{st.cut=!st.cut;btns();});$("m3-top").addEventListener("click",()=>{st.top=!st.top;btns();});$("m3-spin").addEventListener("click",()=>{st.spin=!st.spin;btns();});
+$("m3-play").addEventListener("click",()=>{st.play=!st.play;const sl=$("x-tc");if(st.play&&parseFloat(sl.value)>=54){sl.value=20;st.min=0;}sl.dataset.t=sl.value;btns();window.__mod.draw();});
+$("m3-reset").addEventListener("click",()=>{st.play=false;st.min=0;const sl=$("x-tc");sl.value=20;sl.dataset.t=20;$("m3-clock").textContent="";btns();window.__mod.draw();});
+$("x-tc").addEventListener("input",e=>{e.target.dataset.t=e.target.value;});
+function chk(){if((location.hash||"")==="#module")setTimeout(ensure,50);}
+window.addEventListener("hashchange",chk);chk();
+window.__m3s={st,ensure,get G(){return G}};
 })();
 </script>
 </body>
