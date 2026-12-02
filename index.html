@@ -179,7 +179,7 @@ h1{font-size:19px}
 .proof .ar{font-size:26px;color:var(--muted)}
 .proof .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .proof .after .n{color:var(--good)}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 8px}
 .door{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .door:hover{border-color:var(--ink)}
 .door .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
@@ -226,6 +226,16 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
 #hx-fill{transition:opacity .9s ease}
 @media (prefers-reduced-motion: reduce){.spin.on,.wave.on,.spray.on,.ledc.r{animation:none}.wave.on{opacity:.8}}
 @media (max-width:980px){.hero{grid-template-columns:1fr;padding-top:12px}.hero h2{font-size:30px}.doors{grid-template-columns:1fr}.mach{grid-template-columns:1fr}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.gauges div{border-left:0;border-top:1px solid var(--line)}.more-grid{grid-template-columns:1fr}}
+.modgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px}
+.mk div{padding:10px 14px;border-left:1px solid var(--line)}.mk div:first-child{border-left:0}
+.mk .k{font-size:12px;color:var(--muted)}.mk .v{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.mk .lead .v{color:var(--accent)}
+.x svg{display:block;width:100%;min-width:720px;height:auto}
+.x .flow.rev.on{animation-direction:reverse}
+#c-mod{display:block;width:100%;height:200px}
+.say{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:var(--sunken);font-size:14px}
+@media (max-width:980px){.modgrid{grid-template-columns:1fr}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.mk div:nth-child(3){border-left:0}.mk div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -238,6 +248,7 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
   <nav class="tabs" aria-label="화면 선택">
     <a href="#home" data-v="home">처음</a>
     <a href="#machine" data-v="machine">기계 돌려 보기</a>
+    <a href="#module" data-v="module">모듈 속 열 이동</a>
     <a href="#shampoo" data-v="shampoo">샴푸 한 번 계산기</a>
     <a href="#detail" data-v="detail">하루 운전 상세</a>
   </nav>
@@ -260,8 +271,9 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
     </div>
     <div class="doors">
       <a class="door" href="#machine"><div class="k">01</div><h3>기계 돌려 보기</h3><p>에어컨을 켜고 샴푸 손님을 받으면 펌프가 돌고 탱크가 데워지는 모습이 그대로 보입니다. 고장을 넣으면 제어기가 스스로 멈춥니다.</p><span class="go">열기 →</span></a>
-      <a class="door" href="#shampoo"><div class="k">02</div><h3>샴푸 한 번 계산기</h3><p>하루 손님 수를 넣으면 샴푸 한 번, 하루, 1년 전기요금과 아끼는 돈이 한눈에 나옵니다.</p><span class="go">열기 →</span></a>
-      <a class="door" href="#detail"><div class="k">03</div><h3>하루 운전 상세</h3><p>업종과 설치 방식, 탱크 용량을 바꿔 가며 하루 온도 곡선과 회수기간을 계산합니다.</p><span class="go">열기 →</span></a>
+      <a class="door" href="#module"><div class="k">02</div><h3>모듈 속 열 이동</h3><p>핵심 부품을 길이로 잘라, 냉매의 열이 구리관 벽을 지나 물로 넘어가는 모습과 온도 변화를 봅니다.</p><span class="go">열기 →</span></a>
+      <a class="door" href="#shampoo"><div class="k">03</div><h3>샴푸 한 번 계산기</h3><p>하루 손님 수를 넣으면 샴푸 한 번, 하루, 1년 전기요금과 아끼는 돈이 한눈에 나옵니다.</p><span class="go">열기 →</span></a>
+      <a class="door" href="#detail"><div class="k">04</div><h3>하루 운전 상세</h3><p>업종과 설치 방식, 탱크 용량을 바꿔 가며 하루 온도 곡선과 회수기간을 계산합니다.</p><span class="go">열기 →</span></a>
     </div>
   </section>
 
@@ -390,6 +402,66 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14px}
           </details>
         </div>
         <p class="note">제어 규칙을 그대로 옮긴 동작 모형입니다. 50L 탱크, 정격 회수 1.5kW(가정), 손님 한 분당 온수 20L 조건입니다. 아낀 전기요금은 온수기가 덜 쓴 전기에서 펌프 전력을 뺀 값입니다. 과압을 막는 릴리프 밸브는 제어기와 따로 동작하는 기계식 안전장치입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-module">
+    <div class="modgrid">
+      <div class="panel">
+        <h3>뜨거운 쪽 (냉매)</h3>
+        <div class="ctl"><label for="x-th">토출가스 온도</label><output id="xo-th" for="x-th"></output><input type="range" id="x-th" min="60" max="110" step="1" value="85"></div>
+        <h3 style="margin-top:8px">찬 쪽 (열매체)</h3>
+        <div class="ctl"><label for="x-tc">들어오는 온도</label><output id="xo-tc" for="x-tc"></output><input type="range" id="x-tc" min="15" max="55" step="1" value="40"></div>
+        <div class="ctl"><label for="x-fl">흐르는 양</label><output id="xo-fl" for="x-fl"></output><input type="range" id="x-fl" min="0.05" max="2" step="0.05" value="0.1"></div>
+        <h3 style="margin-top:8px">모듈 설계</h3>
+        <div class="ctl"><label for="x-n">감은 횟수</label><output id="xo-n" for="x-n"></output><input type="range" id="x-n" min="10" max="80" step="1" value="35"></div>
+        <div class="stack" style="margin-top:4px">
+          <button type="button" class="big" id="x-ct">관끼리 닿는 상태 <b></b></button>
+          <button type="button" class="big" id="x-ins">보온재 <b></b></button>
+          <button type="button" class="big" id="x-dir">흐름 방향 <b></b></button>
+        </div>
+        <p class="note">감은 횟수, 닿는 상태, 보온재를 바꾸면 넘어가는 열이 어떻게 달라지는지 바로 보입니다.</p>
+      </div>
+      <div>
+        <div class="mk">
+          <div class="lead"><div class="k">넘어온 열</div><div class="v" id="xk-q">–</div></div>
+          <div><div class="k">열매체 온도</div><div class="v" id="xk-c">–</div></div>
+          <div><div class="k">냉매 온도</div><div class="v" id="xk-h">–</div></div>
+          <div><div class="k">바깥으로 샌 열</div><div class="v" id="xk-l">–</div></div>
+        </div>
+        <div class="panel">
+          <div class="head"><h2>모듈을 길이 방향으로 자른 모습</h2></div>
+          <div class="schem x">
+            <svg viewBox="0 0 1000 340" role="img" aria-label="열 획득 모듈 단면에서 냉매의 열이 구리관 벽을 지나 열매체로 넘어가는 모습">
+              <g id="x-ins-g"></g>
+              <g id="x-loss"></g>
+              <g id="x-heat"></g>
+              <g id="x-tube"></g>
+              <rect x="60" y="150" width="880" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <path class="flow on" id="x-fh" stroke="var(--surface)" d="M70 170H930" style="stroke-width:3;stroke-dasharray:3 14"/>
+              <g id="x-coil"></g>
+              <path class="flow on" id="x-fc1" stroke="var(--ink)" d="M130 118H870" style="stroke-width:2;stroke-dasharray:2 12;opacity:.55"/>
+              <path class="flow on" id="x-fc2" stroke="var(--ink)" d="M130 222H870" style="stroke-width:2;stroke-dasharray:2 12;opacity:.55"/>
+              <text class="lbl" x="60" y="60" id="xl-hin">뜨거운 냉매 가스</text>
+              <text class="num" x="60" y="80" id="xt-hin"></text>
+              <text class="lbl" x="940" y="60" text-anchor="end">식은 냉매는 응축기로</text>
+              <text class="num" x="940" y="80" text-anchor="end" id="xt-hout"></text>
+              <text class="lbl" x="130" y="290" id="xl-l"></text><text class="num" x="130" y="310" id="xt-l"></text>
+              <text class="lbl" x="870" y="290" text-anchor="end" id="xl-r"></text><text class="num" x="870" y="310" text-anchor="end" id="xt-r"></text>
+              <text class="small" x="500" y="174" text-anchor="middle" style="fill:var(--surface);font-weight:600">토출관 속 냉매</text>
+              <text class="small" x="500" y="290" text-anchor="middle">동그라미 하나가 감긴 구리관 한 바퀴의 단면</text>
+              <text class="small" x="500" y="308" text-anchor="middle">붉은 점선이 넘어가는 열. 동그라미는 데워질수록 파랑에서 주황으로 (12도 올랐을 때 주황)</text>
+            </svg>
+          </div>
+          <div class="say" id="x-say"></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="head"><h2>모듈을 지나는 동안의 온도 (°C)</h2></div>
+          <div class="legend"><span><i style="background:var(--s2)"></i>냉매 (열을 줌)</span><span><i style="background:var(--s1)"></i>열매체 (열을 받음)</span></div>
+          <canvas id="c-mod"></canvas>
+        </div>
+        <p class="note">개략 계산 모형입니다. 가정: 냉매 열용량 유량 80W/K, 냉매 쪽 열전달계수 800W/m²K, 한 바퀴의 접촉 전도도는 맨 접촉 0.012, 써멀구리스 0.03, 납땜 0.5W/K. 실제 값은 접촉 열저항을 측정해 보정해야 하며, 이 화면의 열량은 실측값이 아닙니다. 토출관 9.52mm, 코일 관 6.35mm, 감는 간격 7mm 기준.</p>
       </div>
     </div>
   </section>
@@ -794,7 +866,7 @@ const fmt=(v,d)=>Number(v).toLocaleString("ko-KR",{minimumFractionDigits:d||0,ma
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 // ── 화면 전환
-const VIEWS=["home","machine","shampoo","detail"];
+const VIEWS=["home","machine","module","shampoo","detail"];
 function route(){
   let v=(location.hash||"").slice(1);if(VIEWS.indexOf(v)<0)v="home";
   VIEWS.forEach(x=>$("view-"+x).classList.toggle("on",x===v));
@@ -941,6 +1013,77 @@ window.addEventListener("resize",drawEsp);
 reset();for(let i=0;i<70;i++)stepE();
 calc();renderE();route();
 window.__esp={get E(){return E},stepE,renderE,reset};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(v,d)=>Number(v).toLocaleString("ko-KR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const CT=[["맨 접촉",0.012],["써멀구리스",0.03],["납땜",0.5]];
+let ct=1,ins=true,counter=true,R=null;
+function col(t){const x=Math.max(0,Math.min(1,(t-15)/90));const a=[37,125,224],m=[244,150,60],b=[200,50,35];
+  const p=x<.5?[a,m,x*2]:[m,b,(x-.5)*2];return "rgb("+p[0].map((v,i)=>Math.round(v+(p[1][i]-v)*p[2])).join(",")+")";}
+function col2(d){const x=Math.max(0,Math.min(1,d/12));const a=[37,125,224],b=[244,114,48];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*x)).join(",")+")";}
+function solve(){
+  const Th0=+$("x-th").value,Tc0=+$("x-tc").value,fl=+$("x-fl").value,N=+$("x-n").value;
+  const Ch=80,Cc=fl/60*4186,ua=1/(1/(800*Math.PI*0.0079*0.007)+1/CT[ct][1]),kl=ins?0.003:0.03,Ta=30;
+  const Th=new Array(N+1).fill(Th0),Tc=new Array(N+1).fill(Tc0),q=new Array(N).fill(0);let loss=0;
+  for(let it=0;it<(counter?400:1);it++){
+    loss=0;Th[0]=Th0;
+    if(counter){Tc[N]=Tc0;for(let i=0;i<N;i++){q[i]=ua*((Th[i]+Th[i+1])/2-(Tc[i]+Tc[i+1])/2);Th[i+1]=Th[i]-q[i]/Ch;}
+      for(let i=N-1;i>=0;i--){const l=kl*Math.max(0,(Tc[i]+Tc[i+1])/2-Ta);loss+=l;Tc[i]=Tc[i+1]+(q[i]-l)/Cc;}}
+    else{Tc[0]=Tc0;for(let i=0;i<N;i++){q[i]=ua*(Th[i]-Tc[i]);const l=kl*Math.max(0,Tc[i]-Ta);loss+=l;Th[i+1]=Th[i]-q[i]/Ch;Tc[i+1]=Tc[i]+(q[i]-l)/Cc;}}
+  }
+  const Q=q.reduce((a,b)=>a+b,0);
+  return {N,Th,Tc,q,Q,loss,Th0,Tc0,fl,cin:Tc0,cout:counter?Tc[0]:Tc[N]};
+}
+function draw(){
+  R=solve();const N=R.N,x0=130,w=740/N,r=Math.min(11,w/2-0.8),qm=Math.max.apply(null,R.q)||1;
+  $("xo-th").textContent=R.Th0+" °C";$("xo-tc").textContent=R.Tc0+" °C";$("xo-fl").textContent=fmt(R.fl,2)+" L/min";$("xo-n").textContent=N+" 바퀴 (약 "+fmt(N*7)+"mm)";
+  const sb=(id,t,on)=>{$(id).querySelector("b").textContent=t;$(id).setAttribute("aria-pressed",!!on);};
+  sb("x-ct",CT[ct][0],ct>0);sb("x-ins",ins?"씌움":"벗김",ins);sb("x-dir",counter?"서로 반대":"같은 방향",counter);
+  let tube='<rect x="60" y="150" width="70" height="40" fill="'+col(R.Th[0])+'"/><rect x="870" y="150" width="70" height="40" fill="'+col(R.Th[N])+'"/>',coil="",heat="";
+  for(let i=0;i<N;i++){
+    const x=x0+i*w,tc=(R.Tc[i]+R.Tc[i+1])/2,op=(0.12+0.88*R.q[i]/qm).toFixed(2);
+    tube+='<rect x="'+x.toFixed(1)+'" y="150" width="'+(w+.5).toFixed(1)+'" height="40" fill="'+col((R.Th[i]+R.Th[i+1])/2)+'"/>';
+    const cx=(x+w/2).toFixed(1),st='style="stroke-width:'+(r*1.1).toFixed(1)+';stroke-dasharray:4 5;stroke-linecap:butt;opacity:'+op+'"';
+    heat+='<path class="flow on" stroke="var(--accent)" d="M'+cx+' 150V127" '+st+'/><path class="flow on" stroke="var(--accent)" d="M'+cx+' 190V213" '+st+'/>';
+    coil+='<circle cx="'+(x+w/2).toFixed(1)+'" cy="118" r="'+r.toFixed(1)+'" fill="'+col2(tc-R.cin)+'" stroke="var(--ink)" stroke-width="1.2"/><circle cx="'+(x+w/2).toFixed(1)+'" cy="222" r="'+r.toFixed(1)+'" fill="'+col2(tc-R.cin)+'" stroke="var(--ink)" stroke-width="1.2"/>';
+  }
+  $("x-tube").innerHTML=tube;$("x-coil").innerHTML=coil;$("x-heat").innerHTML=heat;
+  $("x-ins-g").innerHTML=ins?'<rect x="118" y="88" width="764" height="16" rx="4" fill="var(--line)" stroke="var(--muted)" stroke-width="1"/><rect x="118" y="236" width="764" height="16" rx="4" fill="var(--line)" stroke="var(--muted)" stroke-width="1"/><text class="small" x="500" y="100" text-anchor="middle">보온재</text>':"";
+  let ls="";if(!ins)for(let k=0;k<6;k++){const x=190+k*124;ls+='<path class="wave on'+(k%3===1?" w2":(k%3===2?" w3":""))+'" d="M'+x+' 100q8 -8 0 -16t0 -16"/>';}
+  $("x-loss").innerHTML=ls;
+  ["x-fc1","x-fc2"].forEach(id=>$(id).classList.toggle("rev",counter));
+  const inL=!counter;
+  $("xl-l").textContent=inL?"찬 열매체 들어옴":"데워진 열매체 나감";$("xt-l").textContent=fmt(inL?R.cin:R.cout,1)+" °C";
+  $("xl-r").textContent=inL?"데워진 열매체 나감":"찬 열매체 들어옴";$("xt-r").textContent=fmt(inL?R.cout:R.cin,1)+" °C";
+  $("xt-hin").textContent=fmt(R.Th[0],1)+" °C";$("xt-hout").textContent=fmt(R.Th[N],1)+" °C";
+  $("xk-q").textContent=fmt(R.Q)+" W";$("xk-c").textContent=fmt(R.cin)+" → "+fmt(R.cout,1)+" °C";$("xk-h").textContent=fmt(R.Th[0])+" → "+fmt(R.Th[N],1)+" °C";$("xk-l").textContent=fmt(R.loss,1)+" W";
+  const net=R.Q-R.loss,msg=[];
+  msg.push("냉매의 열 "+fmt(R.Q)+"W가 구리관 벽을 지나 열매체로 넘어가고, 열매체는 "+fmt(R.cout-R.cin,1)+"도 데워져 나갑니다.");
+  if(!ins)msg.push("보온재가 없어 그중 "+fmt(R.loss,1)+"W가 바깥 공기로 샙니다.");
+  if(ct===0)msg.push("관끼리 선으로만 닿아 열이 잘 넘어가지 못합니다. 써멀구리스로 틈을 메워 보세요.");
+  if(R.cout>R.Th0-8)msg.push("열매체가 냉매 온도에 거의 다다랐습니다. 더 감아도 얻는 열이 크게 늘지 않습니다.");
+  $("x-say").textContent=msg.join(" ");
+  chart();
+}
+function chart(){
+  const cv=$("c-mod");if(!cv.clientWidth||!R)return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const c=cv.getContext("2d");c.scale(dpr,dpr);const L=34,Rr=56,T=10,B=26,pw=W-L-Rr,ph=H-T-B,N=R.N,x=i=>L+pw*i/N,y=v=>T+ph*(1-v/120);
+  c.font="11px "+css("--mono");c.textBaseline="middle";
+  for(let v=0;v<=120;v+=30){c.strokeStyle=css("--line");c.lineWidth=v?0.5:1;c.beginPath();c.moveTo(L,y(v));c.lineTo(L+pw,y(v));c.stroke();c.fillStyle=css("--muted");c.textAlign="right";c.fillText(v,L-6,y(v));}
+  c.textAlign="center";c.textBaseline="top";c.fillText("냉매 입구 쪽",x(0)+30,T+ph+8);c.fillText("냉매 출구 쪽",x(N)-30,T+ph+8);
+  [[R.Th,"--s2"],[R.Tc,"--s1"]].forEach(s=>{c.strokeStyle=css(s[1]);c.lineWidth=2;c.lineJoin="round";c.beginPath();s[0].forEach((v,i)=>{i?c.lineTo(x(i),y(v)):c.moveTo(x(i),y(v));});c.stroke();
+    c.fillStyle=css(s[1]);c.beginPath();c.arc(x(N),y(s[0][N]),3.5,0,7);c.fill();c.beginPath();c.arc(x(0),y(s[0][0]),3.5,0,7);c.fill();
+    c.fillStyle=css("--ink");c.textAlign="left";c.textBaseline="middle";c.font="500 11px "+css("--mono");c.fillText(s[0][N].toFixed(1)+"°",x(N)+8,y(s[0][N]));});
+}
+["x-th","x-tc","x-fl","x-n"].forEach(id=>$(id).addEventListener("input",draw));
+$("x-ct").addEventListener("click",()=>{ct=(ct+1)%3;draw();});$("x-ins").addEventListener("click",()=>{ins=!ins;draw();});$("x-dir").addEventListener("click",()=>{counter=!counter;draw();});
+window.addEventListener("resize",chart);window.addEventListener("hashchange",()=>setTimeout(draw,0));
+draw();window.__mod={solve,draw,set:(a,b,c)=>{ct=a;ins=b;counter=c;draw();}};
 })();
 </script>
 </body>
